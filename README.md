@@ -97,28 +97,6 @@ Open [http://localhost:3000](http://localhost:3000).
 
 
 
-## Deploy the frontend
-
-This repository contains two separate deployables. The Next.js application is
-in `frontend/`, while the FastAPI application is in `backend/`. Deploy the
-frontend as its own project/site; deploying the repository root makes the
-hosting provider look for a root-level Node application, which causes the
-platform 404 page instead of this app's `/` redirect.
-
-- **Vercel:** import this repository, then set **Project Settings → Build and
-  Deployment → Root Directory** to `frontend`. Leave the framework preset as
-  Next.js and use the default `npm run build` command. Redeploy after saving.
-- **Netlify:** the root-level `netlify.toml` sets the base directory to
-  `frontend`. Reconnect/redeploy the site so Netlify reads that configuration;
-  its Next.js runtime will detect the app automatically.
-- In both providers, set `NEXT_PUBLIC_API_URL` to the public URL of the
-  deployed backend (for example, `https://api.example.com`). This value is
-  required at build time, so trigger a new deployment after changing it. Use
-  `frontend/.env.example` as the variable template; never commit `.env.local`.
-
-After deployment, visiting `/` should redirect to `/login`. Sign in with the
-demo credentials below before opening protected routes.
-
 ### Demo credentials
 
 The application uses client-side mock authentication for the assignment:
