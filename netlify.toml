@@ -1,0 +1,8 @@
+[build]
+  # The deployable Next.js app lives here; the repository root also contains
+  # the independently deployed FastAPI backend.
+  base = "frontend"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
